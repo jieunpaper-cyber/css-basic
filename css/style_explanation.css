@@ -1141,38 +1141,117 @@ button:focus-visible {
 
 /* 여행 소식 (docs/reference/news.md) — 선택자만 미리 적어 둠 */
 .travel-news {
+  position: relative; /* 여행 소식 영역을 내부 자식 요소들의 위치 기준점으로 만듦. */
+  width: 100%; /* 여행 소식 영역이 부모 영역의 가로 공간을 전부 사용하도록 함. */
+  max-width: var(
+    --layout-max
+  ); /* 여행 소식 영역의 화면이 커져도 정해진 최대 너비 이상으로 늘어나지 않도록 제한함. */
+  padding-top: var(--space-section); /* 내부 위쪽 여백 */
+  margin: 0 auto; /* 외부 여백, 좌우 여백을 자동으로 배분함. */
 }
 .travel-news h3 {
+  /* 여행 소식이라는 제목에 해당함. */
+  font-weight: var(--fw-extrabold);
 }
 /* 더보기 모양은 components.css — 여기는 위치만 */
 .travel-news .more-view {
+  /* 더보기 버튼 위치 */
+  position: absolute; /* 부모인 .travel-news를 기준으로 위치를 자유롭게 지정. */
+  right: 0; /* 부모 영역의 오른쪽 끝에 맞춰서 배치함. */
+  top: 77px; /* 부모 영역의 위쪽 끝에서 77px 아래에 배치. */
 }
 .travel-news .news-list {
+  /* 뉴스 카드 목록 전체 */
+  display: flex; /* 뉴스 목록 안에 있는 자식 요소 li들을 가로 방향으로 나란히 배치. */
+  gap: 24px; /* 뉴스 카드들 사이의 간격. */
+  padding-top: var(
+    --space-8
+  ); /* 카드 목록 위쪽의 여백, 제목 영역과 카드 사이를 띄워줌. */
 }
 .travel-news .news-list li {
+  /* 카드 하나하나를 선택 */
+  position: relative; /* 각 뉴스 카드를 내부 자식 요소들의 위치 기준점으로 만듦. (뉴스 라벨과 핀 아이콘) */
+  flex: 1; /* 각 뉴스 카드가 남은 가로 공간을 동일한 비율로 나눠 가짐, 세 카드가 같은 너비를 갖게 됨. */
 }
 .travel-news .news-list li a {
+  /* 사용자가 클릭할 수 있는 카드의 실제 영역 */
+  display: block; /* 링크를 블록 요소로 만들어 카드의 가로 공간을 채울 수 있게 함. */
+  height: 255px; /* 각 뉴스 카드의 높이, 일정한 높이로 나란히 보이게 함. */
+  padding: 48px 32px; /* 카드 내부 여박, 위아래 / 좌우 */
+  align-content: flex-end; /* 여러 줄로 나뉜 콘텐츠 묶음을 교차축 끝 방향을 정렬. */
+  background-color: #f8f8f8; /* 뉴스 카드의 기본 배경 */
+  overflow: hidden; /* 넘치는 콘텐츠 처리 */
+  transition: all 0.3s ease; /* 카드의 디자인이 바뀔 때 0.3초 동안 부드럽게 변화하도록 설정. */
 }
 .travel-news .news-list li a:hover {
+  /* 마우스 올렸을 때의 효과 */
+  border-radius: 20px; /* 마우스를 올리면 카드가 둥글어짐. */
+  background-color: #eef2f7; /* 마우스 올렸을 때 카드 배경색이 바뀜. */
 }
 .travel-news .news-list li .news-label {
+  /* 각 뉴스 카드 안에 있는 카테고리 라벨 */
+  position: absolute; /* 절대 위치 지정, 부모인 li 카드를 기준으로 라벨 위치를 자유롭게 지정. */
+  left: 32px; /* 카드의 왼쪽 끝에서 얼마나 떨어진 곳? */
+  top: 48px; /* 카드의 위쪽 끝에서 얼마나 떨어진 곳? */
+  display: inline-flex; /* 라벨을 내용물 크기에 맞는 형태로 만들면서 내부 요소를 flex 방식으로 배치. */
+  height: 24px; /* 카테고리 라벨의 높이 */
+  padding: 0 6px; /* 라벨 안쪽의 위아래, 좌우 여백 */
+  border-radius: 3px; /* 카테고리 라벨의 모서리 */
+  font-size: var(--fs-sm); /* 카테고리 라벨 안에 들어가는 글자 크기 */
+  font-weight: var(--fw-semibold); /* 글자 굵기 */
+  line-height: 24px; /* 글자 한 줄의 높이 */
+  letter-spacing: normal; /* 글자 사이의 간격을 별도로 조정하지 않고 기본값으로 설정. */
 }
 .travel-news .news-list li strong {
+  /* 카드에서 가장 중요하게 보여줄 뉴스 제목 */
+  font-size: var(--fs-lg); /* 제목 글자 크기 */
+  font-weight: var(--fw-semibold); /* 제목 글자 굵기 */
+  line-height: 30px; /* 제목의 한 줄 높이 */
+  letter-spacing: var(--ls-base); /* 제목 글자 사이의 간격 */
+  height: 60px; /* 제목 영역의 높이 */
+  display: -webkit-box; /* 여러 줄 밑줄임 처리를 위해 사용하는 특수한 박스 형태 */
+  -webkit-box-orient: vertical; /* 콘텐츠를 세로 방향으로 배치. */
+  -webkit-line-clamp: 2; /* 뉴스 제목을 최대 두 줄까지만 보여주도록 제한. */
+  line-clamp: 2; /* 표준 속성으로도 최대 두 줄까지만 표시하도록 설정. */
+  overflow: hidden; /* 두 줄을 초과해서 영역 밖으로 나오는 제목 내용을 숨김. */
+  text-overflow: ellipsis; /* 넘치는 텍스트를 말줄임표로 표현하기 위한 속성. */
 }
 .travel-news .news-list li .news-date {
+  /* 뉴스 날짜 */
+  display: block; /* 날짜 요소를 블록 형태로 만들어 한 줄의 독립적인 영역을 차지. */
+  margin-top: 24px; /* 외부 위쪽 여백 */
+  padding-top: 26px; /* 내부 위쪽 여백 */
+  border-top: 1px solid #e0e0ea; /* 위쪽 테두리, 1px 두께의 연한 회색 실선 */
+  line-height: 1; /* 날짜 글자의 줄 높이는  글자 크기의 1배로 설정. */
+  color: var(--color-gray-70); /* 날짜 글자색 */
 }
 .travel-news .news-list li .icon-pin-md {
+  /* 각 뉴스 카드 안에 있는 핀 아이콘 영역을 선택, 카드 오른쪽 위에 표시되는 작은 아이콘. */
+  position: absolute; /* 부모인 li 카드를 기준으로 위치 지정. */
+  right: 20px; /* 카드 오른쪽 끝에서 얼마나 떨어진? */
+  top: 20px; /* 카드 위쪽 끝에서 얼마나 떨어진? */
+  width: 20px; /* 핀 아이콘 영역의 가로 크기 */
+  height: 20px; /* 핀 아이콘 영역의 세로 크기 */
+  display: flex; /* 핀 아이콘 영역 내부의 자식 요소를 Flexbox 방식으로 배치. */
+  align-items: center; /* 핀 아이콘 내부 요소를 세로 방향 가운데에 배치. */
+  justify-content: center; /* 핀 아이콘 내부 요소를 가로 방향 가운데에 배치. */
 }
 .travel-news .news-list li .icon-pin-md svg {
+  /* 핀 아이콘 영역 안에 들어있는 svg 요소, 실제 아이콘 그림을 담당하는 부분 */
+  width: 100%; /* svg 그림이 부모인 핀 아이콘 영역의 가로 너비를 전부 사용하게 함. */
+  height: 100%; /* svg 그림이 부모인 핀 아이콘 영역의 세로 높이를 전부 사용하게 함. */
 }
 .travel-news .news-list li .icon-pin-md svg path {
+  /* svg 아이콘의 선 색상, 실제 핀 모양을 그리는 선이나 윤곽 부분. */
+  stroke: var(--color-gray-60); /* 윤곽선 색상 */
 }
 /* main styling end */
 
 /* footer styling start */
 .footer {
-  width: 100%;
-  background-color: violet;
+  /* 웹페이지 하단에 위치하는 푸터 전체 영역 */
+  width: 100%; /* 푸터가 부모 영역의 가로 공간을 전부 사용하도록 함. */
+  background-color: violet; /* 배경색 (임시) */
 }
 /* footer styling end */
 

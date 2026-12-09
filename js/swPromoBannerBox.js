@@ -1,3 +1,10 @@
+// 정지 · 재생 버튼 (배너 1과 같은 방식)
+const boxRollingBtn = document.querySelector(
+  ".sw-promo-banner-box .icon-pg-play",
+);
+const boxStop = boxRollingBtn.querySelector(".stop");
+const boxPlay = boxRollingBtn.querySelector(".play");
+
 // 홍보 배너 2 — 원본 옵션 (2026-12-08 측정)
 const swPromoBannerBox = new Swiper(".sw-promo-banner-box", {
   slidesPerView: 1,
@@ -11,13 +18,6 @@ const swPromoBannerBox = new Swiper(".sw-promo-banner-box", {
     type: "bullets",
   },
 });
-
-// 정지 · 재생 버튼 (배너 1과 같은 방식)
-const boxRollingBtn = document.querySelector(
-  ".sw-promo-banner-box .icon-pg-play",
-);
-const boxStop = boxRollingBtn.querySelector(".stop");
-const boxPlay = boxRollingBtn.querySelector(".play");
 
 boxRollingBtn.addEventListener("click", () => {
   if (swPromoBannerBox.autoplay.running) {
